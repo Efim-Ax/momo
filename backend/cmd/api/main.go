@@ -12,9 +12,9 @@ import (
 
 	"go.uber.org/zap"
 
-	"gitlab.praktikum-services.ru/Stasyan/momo-store/cmd/api/app"
-	"gitlab.praktikum-services.ru/Stasyan/momo-store/cmd/api/dependencies"
-	"gitlab.praktikum-services.ru/Stasyan/momo-store/internal/logger"
+	"gitlab.praktikum-services.ru/std-042-18/momo-store/cmd/api/app"
+	"gitlab.praktikum-services.ru/std-042-18/momo-store/cmd/api/dependencies"
+	"gitlab.praktikum-services.ru/std-042-18/momo-store/internal/logger"
 )
 
 func main() {
@@ -26,6 +26,7 @@ func main() {
 	}
 }
 
+// А точно 8081 порт?
 func run() error {
 	lis, err := net.Listen("tcp", ":8081")
 	if err != nil {
@@ -52,6 +53,7 @@ func run() error {
 		Handler: router,
 	}
 
+	// Поменять порт 8081?
 	errChan := make(chan error, 1)
 	go func() {
 		logger.Log.Info("starting HTTP server", zap.String("address", ":8081"))

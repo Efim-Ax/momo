@@ -1,11 +1,12 @@
 package dependencies
 
 import (
-	"gitlab.praktikum-services.ru/Stasyan/momo-store/internal/store/dumplings"
-	"gitlab.praktikum-services.ru/Stasyan/momo-store/internal/store/dumplings/fake"
+	"gitlab.praktikum-services.ru/std-042-18/momo-store/internal/store/dumplings"
+	"gitlab.praktikum-services.ru/std-042-18/momo-store/internal/store/dumplings/fake"
 )
 
 // NewFakeDumplingsStore returns new fake store for app
+// ПОМЕНЯТЬ НА S3
 func NewFakeDumplingsStore() (dumplings.Store, error) {
 	packs := []dumplings.Product{
 		{
